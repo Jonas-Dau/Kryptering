@@ -45,3 +45,14 @@ def dekrypter(kryptering, nøgle):
 
     return dekryptering
 
+klartekst = "matematik"
+nøgle = "programmering"
+
+kryptering = krypter(klartekst, nøgle)
+dekryptering = dekrypter(kryptering, nøgle)
+
+print("Klartekst:", klartekst)
+print("Nøgle:    ", nøgle)
+print("Krypteret:", kryptering)
+print("Dekrypteret:", dekryptering)
+
