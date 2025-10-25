@@ -27,3 +27,21 @@ def krypter(klartekst, nøgle):
 
     return kryptering
 
+def dekrypter(kryptering, nøgle):
+    if len(kryptering) > len(nøgle):
+        raise ValueError("kryptering længde er længere end nøgle længde")
+
+    dekryptering = ""
+    for i in range(0,len(kryptering)):
+        bogstav = kryptering[i]
+        bogstav_nøgle = nøgle[i]
+
+        dekrypteret_tal = bogstav_til_tal(bogstav) - bogstav_til_tal(bogstav_nøgle)
+        if dekrypteret_tal <= 0: # samme regel, bare omvendt
+            dekrypteret_tal += 29
+
+        dekrypteret_bogstav = tal_til_bogstav(dekrypteret_tal)
+        dekryptering += dekrypteret_bogstav
+
+    return dekryptering
+
