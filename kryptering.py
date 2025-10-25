@@ -56,3 +56,24 @@ print("Nøgle:    ", nøgle)
 print("Krypteret:", kryptering)
 print("Dekrypteret:", dekryptering)
 
+import streamlit as st
+
+st.title("Vigenère kryptering og dekryptering")
+
+valg = st.radio("Vælg funktion:", ["Krypter", "Dekrypter"])
+
+klartekst = st.text_input("Indtast tekst:")
+nøgle = st.text_input("Indtast nøgle:")
+
+if st.button("Kør"):
+    try:
+        if valg == "Krypter":
+            resultat = krypter(klartekst.lower(), nøgle.lower())
+            st.success(f"Krypteret tekst: {resultat}") # f sætter resultatet ind i strengen 
+        else:
+            resultat = dekrypter(klartekst.lower(), nøgle.lower())
+            st.success(f"Dekrypteret tekst: {resultat}")
+
+    except Exception as e:
+        st.error(f"Fejl: {e}")
+
